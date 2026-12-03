@@ -4,9 +4,9 @@ import { isLoggedIn, logout, getUser, type StoredUser } from "../lib/auth";
 import NotificationBell from "./NotificationBell";
 
 const navLinks = [
-  { label: "Find jobs", href: "#jobs" },
-  { label: "For recruiters", href: "#recruiters" },
-  { label: "How it works", href: "#pipeline" },
+  { label: "Find jobs", to: "/#jobs" },
+  { label: "For recruiters", to: "/#recruiters" },
+  { label: "How it works", to: "/#pipeline" },
 ];
 
 const recruiterMenuLinks = [
@@ -29,6 +29,7 @@ const adminMenuLinks = [
   { label: "Companies", to: "/admin/companies" },
   { label: "Jobs", to: "/admin/jobs" },
   { label: "Complaints", to: "/admin/complaints" },
+  { label: "Audit log", to: "/admin/audit-logs" },
 ];
 
 export default function Navbar() {
@@ -81,24 +82,24 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <a href="/" className="flex items-center gap-2">
+        <Link to="/" className="flex items-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary font-display text-sm font-bold text-white">
             H
           </span>
           <span className="font-display text-lg font-semibold tracking-tight text-ink">
             HireFlow
           </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
-              href={link.href}
+              to={link.to}
               className="text-sm font-medium text-ink-soft transition-colors hover:text-primary"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -207,14 +208,14 @@ export default function Navbar() {
         <div className="border-t border-line px-6 py-4 md:hidden">
           <nav className="flex flex-col gap-4">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
-                href={link.href}
+                to={link.to}
                 className="text-sm font-medium text-ink-soft"
                 onClick={() => setOpen(false)}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
 
             {hasProfileMenu ? (

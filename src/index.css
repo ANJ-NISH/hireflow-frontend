@@ -24,3 +24,9 @@ body {
   color: var(--color-ink);
   background-color: var(--color-paper);
 }
+
+#jobs,
+#recruiters,
+#pipeline {
+  scroll-margin-top: 4.5rem;
+}

@@ -25,15 +25,27 @@ import CandidateSearchPage from "../pages/recruiter/CandidateSearchPage";
 import NotificationsPage from "../pages/NotificationsPage";
 import NotFoundPage from "../pages/NotFoundPage";
 import RecentlyViewedPage from "../pages/candidate/RecentlyViewedPage";
+import ScrollManager from "../components/ScrollManager"; 
+import AboutPage from "../pages/AboutPage";
+import ContactPage from "../pages/ContactPage";
+import PrivacyPage from "../pages/PrivacyPage";
+import TermsPage from "../pages/TermsPage";
 
 export function AppRoutes() {
   return (
+    <>
+    <ScrollManager />
     <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/jobs" element={<JobListingPage />} />
-      <Route path="/jobs/:id" element={<JobDetailsPage />} />
-      <Route path="/verify-email" element={<VerifyEmailPage />} />
-      <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/jobs" element={<JobListingPage />} />
+        <Route path="/jobs/:id" element={<JobDetailsPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
 
       <Route element={<GuestRoute />}>
         <Route path="/login" element={<LoginPage />} />
@@ -71,5 +83,6 @@ export function AppRoutes() {
 
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
+    </>
   );
 }

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function CTASection() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-20">
@@ -9,12 +11,12 @@ export default function CTASection() {
           Create a free account and start tracking applications the way they
           should have worked all along.
         </p>
-        <a
-          href="/signup"
+        <Link
+          to="/register"
           className="rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-primary-deep"
         >
           Create free account
-        </a>
+        </Link>
       </div>
     </section>
   );
